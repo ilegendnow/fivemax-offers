@@ -1,40 +1,53 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>WiMap — خريطة الواي فاي المجاني</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiMap — أقرب واي فاي مجاني حولك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',system-ui,sans-serif;background:#0b0e17;color:#f2f5fb}
+body{font-family:'Cairo',sans-serif;background:#eef3f8;color:#14273d}
 .wrap{max-width:600px;margin:0 auto;padding:0 18px 110px}
-.hero{position:relative;border-radius:0 0 28px 28px;overflow:hidden;margin:0 -18px}
-.hero img{width:100%;height:340px;object-fit:cover;display:block}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,23,.25) 0%,rgba(11,14,23,.55) 45%,rgba(11,14,23,.97) 78%)}
-.hero .ht{position:absolute;bottom:18px;right:20px;left:20px}
-h1{font-size:32px;font-weight:900;line-height:1.3;text-shadow:0 2px 14px rgba(0,0,0,.85)}
-.tag{color:#e8eefc;font-size:16px;line-height:1.8;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
-.stars{color:#ffc107;font-size:18px;letter-spacing:2px}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-size:13px}
-h2{font-size:21px;font-weight:800;margin:28px 0 12px}
-.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.feat{background:#151b2c;border:1px solid #232d47;border-radius:16px;padding:16px}
-.feat .ic{font-size:26px;margin-bottom:8px}
+.topbar{background:#fff;border-bottom:1px solid #dbe5f0;padding:14px 18px;margin:0 -18px;display:flex;align-items:center;gap:10px}
+.logo{font-size:24px;font-weight:900;color:#0b6bcb}
+.logo span{color:#12a150}
+.search{flex:1;background:#eef3f8;border:1px solid #d3e0ee;border-radius:999px;padding:9px 16px;color:#7d93ad;font-size:14px}
+h1{font-size:30px;font-weight:900;line-height:1.35;margin:22px 0 8px}
+.sub{color:#46607e;font-size:16px;line-height:1.9}
+.mapbox{position:relative;border-radius:20px;overflow:hidden;margin:18px 0;border:1px solid #cfe0f2;box-shadow:0 14px 30px rgba(11,107,203,.15)}
+.mapbox img{width:100%;height:300px;object-fit:cover;display:block}
+.pin{position:absolute;background:#0b6bcb;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.pin:after{content:"";position:absolute;bottom:-6px;right:16px;border:6px solid transparent;border-top-color:#0b6bcb;border-bottom:0}
+.p1{top:60px;right:70px}.p2{top:150px;left:60px;background:#12a150}.p2:after{border-top-color:#12a150}.p3{bottom:50px;right:150px;background:#f59e0b}.p3:after{border-top-color:#f59e0b}
+h2{font-size:20px;font-weight:900;margin:26px 0 12px}
+.spot{display:flex;gap:12px;background:#fff;border:1px solid #dbe5f0;border-radius:16px;padding:14px 16px;margin-bottom:10px;align-items:center}
+.ic{flex:0 0 46px;height:46px;border-radius:12px;background:#e3f0ff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.spot b{display:block;font-size:15.5px}
+.spot p{color:#7d93ad;font-size:13px;line-height:1.6}
+.dist{margin-inline-start:auto;background:#e8f7ee;color:#0d7a3e;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{background:#fff;border:1px solid #dbe5f0;border-radius:16px;padding:15px}
 .feat b{display:block;font-size:15px;margin-bottom:4px}
-.feat p{color:#a9b7d4;font-size:13.5px;line-height:1.7}
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{display:flex;gap:12px;background:#151b2c;border:1px solid #232d47;border-radius:16px;padding:14px 16px;align-items:center}
-.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffb347,#ff7b54);color:#2a1200;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px}
-.step p{color:#c9d4ea;font-size:14.5px;line-height:1.7}
-.faq details{background:#151b2c;border:1px solid #232d47;border-radius:14px;padding:14px 16px;margin-bottom:10px}
-.faq summary{font-weight:700;cursor:pointer;font-size:15px}
-.faq p{color:#a9b7d4;font-size:14px;line-height:1.8;margin-top:8px}
-.sticky{position:fixed;bottom:0;right:0;left:0;background:rgba(11,14,23,.92);backdrop-filter:blur(8px);padding:12px 18px;border-top:1px solid #232d47}
-.btn{display:block;max-width:600px;margin:0 auto;text-align:center;background:linear-gradient(90deg,#ffb347,#ff7b54);color:#2a1200;font-weight:900;font-size:19px;padding:16px;border-radius:16px;text-decoration:none;box-shadow:0 10px 26px rgba(255,123,84,.35)}
-.note{color:#7e8db0;font-size:12.5px;line-height:1.8;margin-top:22px;text-align:center}
+.feat p{color:#46607e;font-size:13px;line-height:1.7}
+.sticky{position:fixed;bottom:0;right:0;left:0;background:rgba(255,255,255,.95);padding:12px 18px;border-top:1px solid #dbe5f0}
+.btn{display:block;max-width:600px;margin:0 auto;text-align:center;background:#0b6bcb;color:#fff;font-weight:900;font-size:19px;padding:16px;border-radius:14px;text-decoration:none;box-shadow:0 10px 22px rgba(11,107,203,.3)}
+.note{font-size:12.5px;color:#7d93ad;line-height:1.9;margin-top:20px;text-align:center}
 </style></head><body><div class="wrap">
-<div class="hero"><img src="img-wimap.jpg" alt=""><div class="shade"></div><div class="ht">
-<div class="stars">★★★★☆</div><h1>WiMap</h1><p class="tag">خلصت باقتك وانت بره؟ WiMap بيوريك أقرب نقاط واي فاي مجانية حولك على الخريطة، بكلمات سر شاركها مستخدمون زيك.</p><div class="meta"><span class="chip">آيفون</span><span class="chip">الكويت والعالم</span><span class="chip">مجاني</span><span class="chip">خرائط أوفلاين</span></div></div></div>
-<h2>ليه هتحبه؟</h2><div class="feats"><div class="feat"><div class="ic">📍</div><b>خريطة حية</b><p>ملايين نقاط الواي فاي حول العالم في مكان واحد</p></div><div class="feat"><div class="ic">🔑</div><b>كلمات سر مجتمع</b><p>كلمات سر شاركها مستخدمون ومحدثة باستمرار</p></div><div class="feat"><div class="ic">✈️</div><b>مثالي للسفر</b><p>نزّل خريطة مدينتك واستخدمها من غير إنترنت</p></div><div class="feat"><div class="ic">☕</div><b>مقاهي وأماكن عامة</b><p>اعرف أقرب نقطة اتصال قبل ما توصل</p></div></div>
-<h2>ابدأ في 3 خطوات</h2><div class="steps"><div class="step"><div class="num">1</div><p>اضغط زرار التحميل وثبّت التطبيق</p></div><div class="step"><div class="num">2</div><p>افتح الخريطة واسمح بالموقع</p></div><div class="step"><div class="num">3</div><p>اتصل بأقرب نقطة واي فاي حولك</p></div></div>
-<h2>أسئلة بتتسأل كتير</h2><div class="faq"><details><summary>التطبيق مجاني؟</summary><p>أيوه، التحميل والاستخدام الأساسي مجاني.</p></details><details><summary>بيشتغل بره الكويت؟</summary><p>أيوه، الخريطة عالمية وتغطي مدن كتير حول العالم.</p></details><details><summary>محتاج إنترنت عشان أفتح الخريطة؟</summary><p>بعد تنزيل خريطة منطقتك تقدر تستخدمها أوفلاين.</p></details></div>
-<p class="note">WiMap متاح لأجهزة آيفون. كمّل خطوات التثبيت البسيطة وافتح الخريطة حولك فورًا.</p></div>
-<div class="sticky"><a class="btn" href="https://www.cpagrip.com/show.php?l=0&u=1515345&id=75127">حمّل WiMap مجانًا</a></div></body></html>
+<div class="topbar"><div class="logo">Wi<span>Map</span></div><div class="search">ابحث عن واي فاي قريب منك…</div></div>
+<h1>باقتك خلصت؟ أقرب واي فاي مجاني على بعد خطوات</h1>
+<p class="sub">WiMap خريطة حية لنقاط الواي فاي حولك، بكلمات سر شاركها مستخدمون حقيقيون. افتح الخريطة، اختار أقرب نقطة، واتصل.</p>
+<div class="mapbox"><img src="photo-wimap.jpg" alt="خريطة مدينة من الأعلى">
+<span class="pin p1">📶 مقهى — 120م</span><span class="pin p2">📶 مول — 300م</span><span class="pin p3">📶 مطعم — 450م</span></div>
+<h2>كده هتلاقي النقاط حولك</h2>
+<div class="spot"><div class="ic">☕</div><div><b>مقاهي ومطاعم</b><p>نقاط واي فاي في أماكن تقدر تقعد فيها براحتك</p></div><span class="dist">الأقرب أولًا</span></div>
+<div class="spot"><div class="ic">🏬</div><div><b>مولات وأماكن عامة</b><p>شبكات مفتوحة في الأماكن العامة والمولات</p></div><span class="dist">محدثة</span></div>
+<div class="spot"><div class="ic">✈️</div><div><b>مطارات ومدن سفر</b><p>خرائط مدن كاملة تشتغل من غير إنترنت</p></div><span class="dist">أوفلاين</span></div>
+<h2>ليه WiMap؟</h2>
+<div class="feats">
+<div class="feat"><b>🔑 كلمات سر حقيقية</b><p>شاركها المجتمع ومحدثة باستمرار من مستخدمين زيك.</p></div>
+<div class="feat"><b>🗺️ خريطة عالمية</b><p>ملايين النقاط في مدن حول العالم في تطبيق واحد.</p></div>
+<div class="feat"><b>📴 يشتغل أوفلاين</b><p>نزّل خريطة منطقتك واستخدمها من غير باقة.</p></div>
+<div class="feat"><b>⚡ اتصال سريع</b><p>اختار النقطة واتصل بضغطة واحدة من الخريطة.</p></div>
+</div>
+<p class="note">WiMap متاح لأجهزة آيفون. التحميل والاستخدام الأساسي مجاني.</p>
+</div>
+<div class="sticky"><a class="btn" href="https://singingfiles.com/1923613">افتح الخريطة حولك</a></div>
+</body></html>
